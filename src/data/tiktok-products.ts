@@ -744,8 +744,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'fondan',
     name: 'fondan 着る毛布 フード付き 110cm',
     shopName: '寝具と安眠グッズ専門店 anmin',
-    price: 2480,
-    priceNote: 'シルバーグレーの価格（カラーにより¥1,780〜2,480）',
+    price: 1980,    priceNote: 'シルバーグレーの価格（カラーにより¥1,780〜2,480）',
     shipping: '送料無料',
     genre: '季節用品',
     description:
@@ -2150,8 +2149,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: '楽しいインテリア北欧雑貨店 kakko',
     price: 6600,
     priceNote: '予約商品（12月初旬出荷）',
-    shipping: '送料無料',
-    genre: '季節用品',
+    shipping: '送料別途',    genre: '季節用品',
     description:
       '2027年の干支「未（ひつじ）」の陶器の置物。リサ・ラーソンがスウェーデンの自宅アトリエでデザインし、長崎県波佐見の職人がひとつひとつ手作業で作っています。青い化粧箱入り。レビュー4.92（13件）。',
     affiliateUrl: 'https://a.r10.to/hPXl5w',
@@ -3161,8 +3159,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'レゴ シティ アドベントカレンダー 2026 60510',
     shopName: 'ベネリック レゴストア楽天市場店',
     price: 4480,
-    shipping: '送料別途',
-    genre: '季節用品',
+    shipping: '送料無料',    genre: '季節用品',
     description:
       '24の扉を1日1つずつ開ける252ピースのアドベントカレンダー。箱を広げるとサンタの工房のプレイマットになります。対象年齢5才以上。',
     affiliateUrl: 'https://a.r10.to/hP6R1b',
@@ -3289,8 +3286,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '能作 風鈴 marumaru ゴールド',
     shopName: 'がらんどう',
     price: 7700,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '季節用品',
+    shipping: '送料無料',    genre: '季節用品',
     description:
       '富山県高岡市製の真鍮の風鈴。小泉誠デザインのドーム形で、ギフトボックスと紐が付きます。',
     affiliateUrl: 'https://a.r10.to/hPFBMM',
