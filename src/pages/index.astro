@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SeasonalBanner from '../components/SeasonalBanner.astro';
 import CampaignBanner from '../components/CampaignBanner.astro';
-import { GENRES, genreCounts } from '../lib/genres';
+import { GENRES, genreCounts, formatYen } from '../lib/genres';
 import { FEATURES } from '../data/features';
 import { TIKTOK_PRODUCTS } from '../data/tiktok-products';
+import { SKINCARE_RANKING } from '../data/skincare-ranking';
 
 const allArticles = await getCollection('articles');
 const articles = allArticles.sort(
@@ -21,6 +22,17 @@ const thumbOf = (article: (typeof articles)[number]) =>
   fs.existsSync(`public/pr/${article.id}.png`)
     ? `${base}/pr/${article.id}.png`
     : article.data.products[0].imageUrl.replace(/_ex=\d+x\d+/, '_ex=400x400');
+
+// 本日のおすすめ・新着・人気（レビュー評価）・キーワード検索用
+const pick = TIKTOK_PRODUCTS.find((p) => p.slug === 'hatomugi')!;
+const latest = [...TIKTOK_PRODUCTS]
+  .sort((a, b) => b.featuredDate.localeCompare(a.featuredDate))
+  .slice(0, 4);
+const popular = [...SKINCARE_RANKING]
+  .sort((a, b) => b.star - a.star)
+  .slice(0, 4)
+  .map((e) => ({ e, p: TIKTOK_PRODUCTS.find((t) => t.slug === e.slug)! }));
+const searchIndex = TIKTOK_PRODUCTS.map((p) => ({ name: p.name, slug: p.slug }));
 ---
 
 <BaseLayout title="楽天お買い物ラボ — 今売れているものまとめ" lang="ja" altPath="/en/">
@@ -29,6 +41,37 @@ const thumbOf = (article: (typeof articles)[number]) =>
 
   <h1><span data-seasonal-accent hidden>🎄 </span>今売れているものまとめ</h1>
   <p>楽天ランキングをもとに、話題の商品を毎日ピックアップして紹介しています。</p>
+
+  <div class="idx-first">
+    <div class="idx-avatar">🛍️</div>
+    <div>
+      <h2>はじめましての方はこちら</h2>
+      <p>
+        ALICE Worldは、TikTokで日本の商品を世界に紹介しているアカウントです。このサイトは「動画で見たあの商品、どこで買えるの？」に答える場所。すべての商品に楽天の購入リンクと、紹介動画へのリンクが付いています。
+      </p>
+      <p class="idx-links">
+        <a class="idx-chip" href="https://www.tiktok.com/@aliceworld.japan">TikTok 海外向け @aliceworld.japan</a>
+        <a class="idx-chip" href="https://www.tiktok.com/@alice.world26">TikTok 日本向け @alice.world26</a>
+        <a class="idx-chip" href={`${base}/tiktok/`}>商品リンク集</a>
+      </p>
+    </div>
+  </div>
+
+  <h2 class="section-heading">本日のおすすめ</h2>
+  <div class="idx-pick">
+    <img src={`${base}/products/${pick.slug}.jpg`} alt="" loading="lazy" />
+    <div>
+      <p class="idx-pick-name">{pick.name}</p>
+      <p class="idx-pick-desc">{pick.description}</p>
+      <p class="idx-pick-price">
+        {formatYen(pick.price)} <span>（{pick.shipping}）</span>
+      </p>
+      <a class="idx-btn" href={pick.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">
+        楽天で見る →
+      </a>
+      <a class="idx-btn ghost" href={`${base}/products/${pick.slug}/`}>商品ページで詳しく</a>
+    </div>
+  </div>
 
   <h2 class="section-heading">ジャンルから探す</h2>
   <ul class="genre-grid">
@@ -74,6 +117,99 @@ const thumbOf = (article: (typeof articles)[number]) =>
     から楽天市場で直接購入できます。
   </p>
 
+  <h2 class="section-heading">新着商品（TikTokで紹介した順）</h2>
+  <ul class="idx-cards">
+    {
+      latest.map((p) => (
+        <li class="idx-card">
+          <a href={`${base}/products/${p.slug}/`}>
+            <img src={`${base}/products/${p.slug}.jpg`} alt="" loading="lazy" />
+            <span class="idx-card-body">
+              <span class="idx-card-name">{p.name}</span>
+              <span class="idx-card-price">
+                {formatYen(p.price)}・{p.shipping}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="section-heading">人気商品（レビュー評価が高い順）</h2>
+  <ul class="idx-cards">
+    {
+      popular.map(({ e, p }) => (
+        <li class="idx-card">
+          <a href={`${base}/products/${p.slug}/`}>
+            <img src={`${base}/products/${p.slug}.jpg`} alt="" loading="lazy" />
+            <span class="idx-card-body">
+              <span class="idx-card-name">{p.name}</span>
+              <span class="idx-card-review">
+                ★{e.star}（{e.reviews.toLocaleString()}件）
+              </span>
+              <span class="idx-card-price">
+                {formatYen(p.price)}・{p.shipping}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    スキンケアの7点を根拠つきで比べた
+    <a href={`${base}/ranking/skincare/`}>スキンケアおすすめランキング</a>
+    も公開しています。
+  </p>
+
+  <h2 class="section-heading">キーワードで探す</h2>
+  <div class="idx-search">
+    <input id="idx-q" type="text" placeholder="商品名・キーワードを入力（例：化粧水、日焼け止め）" />
+    <ul id="idx-results" class="idx-results"></ul>
+    <p class="idx-kw">
+      人気のキーワード：
+      <button type="button" class="idx-chip idx-kwbtn">化粧水</button>
+      <button type="button" class="idx-chip idx-kwbtn">日焼け止め</button>
+      <button type="button" class="idx-chip idx-kwbtn">韓国</button>
+      <button type="button" class="idx-chip idx-kwbtn">鍋</button>
+      <button type="button" class="idx-chip idx-kwbtn">ギフト</button>
+    </p>
+  </div>
+  <script define:vars={{ searchIndex, base }}>
+    const input = document.getElementById('idx-q');
+    const list = document.getElementById('idx-results');
+    const run = () => {
+      const q = input.value.trim();
+      list.innerHTML = '';
+      if (!q) return;
+      const hits = searchIndex.filter((p) => p.name.includes(q)).slice(0, 8);
+      if (hits.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = '見つかりませんでした';
+        li.className = 'idx-noresult';
+        list.appendChild(li);
+        return;
+      }
+      for (const h of hits) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `${base}/products/${h.slug}/`;
+        a.textContent = h.name;
+        li.appendChild(a);
+        list.appendChild(li);
+      }
+    };
+    input.addEventListener('input', run);
+    document.querySelectorAll('.idx-kwbtn').forEach((b) =>
+      b.addEventListener('click', () => {
+        input.value = b.textContent;
+        run();
+        input.focus();
+      }),
+    );
+  </script>
+
   <h2 class="section-heading">新着記事</h2>
   <ul class="card-grid">
     {
@@ -93,4 +229,40 @@ const thumbOf = (article: (typeof articles)[number]) =>
     }
   </ul>
   {articles.length === 0 && <p>まだ記事がありません。</p>}
+
+  <style is:global>
+    .idx-first { display: flex; gap: 16px; background: #fff; border: 2px dashed #ff7a45; border-radius: 16px; padding: 18px; margin-top: 16px; align-items: flex-start; }
+    .idx-avatar { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; background: #ffe3d6; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+    .idx-first h2 { font-size: 1.05em; color: #ff5a36; margin: 0 0 4px; }
+    .idx-first p { font-size: 0.92em; margin: 0; }
+    .idx-links { margin-top: 8px !important; display: flex; gap: 8px; flex-wrap: wrap; }
+    .idx-chip { background: #fff0e8; color: #c7431f; border: none; border-radius: 999px; padding: 4px 12px; font-size: 0.85em; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .idx-pick { display: flex; gap: 18px; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(255, 90, 54, 0.1); }
+    .idx-pick img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; }
+    .idx-pick-name { font-weight: 800; font-size: 1.05em; margin: 0; }
+    .idx-pick-desc { font-size: 0.9em; margin: 4px 0; }
+    .idx-pick-price { color: #ff5a36; font-weight: 900; font-size: 1.2em; margin: 4px 0; }
+    .idx-pick-price span { font-size: 0.65em; color: #8a7f72; font-weight: 600; }
+    .idx-btn { display: inline-block; background: #ff5a36; color: #fff; font-weight: 800; border-radius: 999px; padding: 8px 20px; text-decoration: none; font-size: 0.9em; margin-top: 6px; }
+    .idx-btn.ghost { background: #fff; color: #ff5a36; border: 2px solid #ff5a36; margin-left: 8px; }
+    .idx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; list-style: none; padding: 0; }
+    .idx-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+    .idx-card a { text-decoration: none; color: inherit; display: block; }
+    .idx-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .idx-card-body { display: block; padding: 10px 12px; }
+    .idx-card-name { display: block; font-weight: 700; font-size: 0.88em; line-height: 1.5; }
+    .idx-card-review { display: block; font-size: 0.8em; color: #b8860b; font-weight: 700; }
+    .idx-card-price { display: block; color: #ff5a36; font-weight: 900; font-size: 0.9em; }
+    .idx-search { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+    .idx-search input { width: 100%; border: 2px solid #ffd9c9; border-radius: 999px; padding: 10px 16px; font-size: 1em; }
+    .idx-results { list-style: none; padding: 0; margin: 8px 0 0; }
+    .idx-results li { padding: 6px 10px; border-bottom: 1px solid #ffe9dc; }
+    .idx-results a { color: #c7431f; font-weight: 700; text-decoration: none; }
+    .idx-noresult { color: #8a7f72; }
+    .idx-kw { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 0.85em; color: #8a7f72; }
+    @media (max-width: 640px) {
+      .idx-pick { flex-direction: column; }
+      .idx-pick img { width: 100%; height: auto; }
+    }
+  </style>
 </BaseLayout>
