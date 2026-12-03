@@ -930,8 +930,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'bumbum',
     name: 'ソル・デ・ジャネイロ ブラジリアン バムバムクリーム 75ml',
     shopName: 'coscora（楽天海外通販）',
-    price: 4910,
-    priceNote: '2026-11-17のリンク作成時に確認した価格（同日の商品ページ確認時は¥4,720）',
+    price: 4940,    priceNote: '2026-11-17のリンク作成時に確認した価格（同日の商品ページ確認時は¥4,720）',
     shipping: '送料無料',
     genre: 'ボディケア',
     description:
@@ -2788,8 +2787,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: 'ツルハ',
     price: 232,
     priceNote: 'リンク先ショップの価格（リンク作成時に指定出品ページで確認した実価格）',
-    shipping: '送料別途',
-    genre: 'ボディケア',
+    shipping: '送料¥590（3,980円以上で送料無料）',    genre: 'ボディケア',
     description:
       '1928年発売の牛乳石鹸のロングセラー固形石鹸（125g×2個）。ミルクとスクワラン配合で、やさしいローズの香りです。',
     affiliateUrl: 'https://a.r10.to/h5yGso',
@@ -3114,8 +3112,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'アクアフォー ヒーリングオイントメント 396g',
     shopName: '楽天市場店',
     price: 6430,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'ボディケア',
+    shipping: '送料無料',    genre: 'ボディケア',
     description:
       'ペトロラタム41%配合の皮膚保護オイントメント（396gの大容量ジャー）。無香料・防腐剤フリーです。',
     affiliateUrl: 'https://a.r10.to/hg6ot7',
@@ -3636,8 +3633,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ヴェレダ スキンフード N 75mL',
     shopName: 'ネイチャーズウェイ楽天市場店',
     price: 2970,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'ボディケア',
+    shipping: '送料¥550（3,980円以上で送料無料）',    genre: 'ボディケア',
     description:
       '世界中で長く愛されている全身保湿クリーム（75mL）。顔にも体にも使えます。',
     affiliateUrl: 'https://a.r10.to/hPIFKf',
@@ -4202,8 +4198,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'セタフィル モイスチャライジングローション 591mL 2本組',
     shopName: 'セタフィル公式楽天市場店',
     price: 3398,
-    shipping: '送料込み',
-    genre: 'ボディケア',
+    shipping: '送料無料',    genre: 'ボディケア',
     description:
       '無香料・パラベンフリーの保湿ローション（591mL×2本組）。ナイアシンアミド・パンテノール・ビタミンE誘導体・アボカドオイルを配合し、顔にも身体にも使えます。カナダ製。楽天ベストコスメ2025上半期でボディケア1位を受賞しました。',
     affiliateUrl: 'https://a.r10.to/hYr5YU',
