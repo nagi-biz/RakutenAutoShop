@@ -267,8 +267,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'フィーノ プレミアムタッチ ヘアマスク 230g',
     shopName: '楽天24エクスプレス',
     price: 1018,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'ヘアケア',
+    shipping: '送料別（税込1,980円以上で送料無料）',    genre: 'ヘアケア',
     description:
       'ファイントゥデイの洗い流すタイプのヘアマスク「フィーノ プレミアムタッチ 濃厚美容液ヘアマスク」（230g）。日本製です。',
     affiliateUrl: 'https://a.r10.to/hgaXKp',
@@ -2214,8 +2213,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'unove',
     name: 'UNOVE ディープダメージ ヘアマスク 207ml（テンダーブルーム）',
     shopName: 'UNOVE_official',
-    price: 2530,
-    priceNote: '207mlの価格（320mlもあり）',
+    price: 1790,    priceNote: '207mlの価格（320mlもあり）',
     shipping: '送料無料',
     genre: 'ヘアケア',
     description:
@@ -3331,8 +3329,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '柳屋 あんず油 63mL',
     shopName: '楽天市場店',
     price: 746,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'ヘアケア',
+    shipping: '送料¥550（3,980円以上で送料無料）',    genre: 'ヘアケア',
     description:
       '杏子の種から採れるあんずオイルを使った、髪になじませる洗い流さないヘアオイル（63mL）です。',
     affiliateUrl: 'https://a.r10.to/hF9nQU',
@@ -3463,8 +3460,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: 'モロッカンオイル公式ショップ',
     price: 5500,
     priceNote: '100mlの価格（リンク先はサイズが選べる出品です）',
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'ヘアケア',
+    shipping: '送料無料',    genre: 'ヘアケア',
     description:
       'アルガンオイル配合の洗い流さないヘアトリートメント（100ml）。アメリカのヘアオイル市場で人気の定番品です。',
     affiliateUrl: 'https://a.r10.to/hXaDmK',
