@@ -2805,8 +2805,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '下村工業 ヴェルダン 三徳包丁 165mm OVD-11',
     shopName: '下村工業 公式（楽天市場店）',
     price: 4400,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'キッチン調理器具',
+    shipping: '送料無料',    genre: 'キッチン調理器具',
     description:
       '新潟県燕三条製のオールステンレス一体型三徳包丁（165mm）。手研ぎの刃付けで食洗機対応、約130gです。',
     affiliateUrl: 'https://a.r10.to/h5GsNR',
@@ -3106,8 +3105,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: '楽天市場店',
     price: 4950,
     priceNote: '20cmの価格（18cmは¥4,400）',
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'キッチン調理器具',
+    shipping: '送料無料（合計3,980円以上で送料無料）',    genre: 'キッチン調理器具',
     description:
       'サビにくく油なじみの良いブルーテンパー材の鉄フライパン（20cm・日本製）。ガス・IH・オーブンに対応します。',
     affiliateUrl: 'https://a.r10.to/hYzwP6',
@@ -3563,8 +3561,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'カリタ ウェーブドリッパー 185 S',
     shopName: '楽天市場店',
     price: 5500,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'キッチン調理器具',
+    shipping: '送料¥490（3,980円以上で送料無料）',    genre: 'キッチン調理器具',
     description:
       'ステンレス製のウェーブドリッパー（2〜4杯用）。平らな底と3つの抽出穴で、注ぎ方に左右されにくい抽出ができます。',
     affiliateUrl: 'https://a.r10.to/h5njJO',
