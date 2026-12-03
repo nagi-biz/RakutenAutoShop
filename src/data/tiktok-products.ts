@@ -3480,8 +3480,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: '楽天市場店',
     price: 27280,
     priceNote: 'ページ表示は¥27,280〜',
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'スポーツ・アウトドア',
+    shipping: '送料無料（沖縄はお届け不可）',    genre: 'スポーツ・アウトドア',
     description:
       'ヨネックスのバドミントンラケット。パワーヒッター向けASTROXシリーズのプロモデルです。',
     affiliateUrl: 'https://a.r10.to/h5VToA',
