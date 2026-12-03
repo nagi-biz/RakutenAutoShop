@@ -3519,8 +3519,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'マーナ Shupatto コンパクトバッグ M',
     shopName: 'マーナ公式楽天市場店',
     price: 2490,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '日用品・生活雑貨',
+    shipping: '送料無料',    genre: '日用品・生活雑貨',
     description:
       '両端を引っ張るだけで帯状にたためるエコバッグ（Mサイズ）。蛇腹のプリーツ構造で、荷物を入れたときも形が整います。',
     affiliateUrl: 'https://a.r10.to/hYCWLo',
