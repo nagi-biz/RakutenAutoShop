@@ -2107,8 +2107,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ルルド マッサージクッション プロ AX-HCL1480',
     shopName: 'アテックスダイレクト',
     price: 6980,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '健康・リラクゼーション',
+    shipping: '送料無料',    genre: '健康・リラクゼーション',
     description:
       'アテックスの管理医療機器のマッサージクッション（約W360×L360×H90mm、約1.7kg）。ヒーター付きのもみ玉が回転し、約15分で自動OFFになります。ACアダプターとカーアダプターが付属。レビュー4.6（1,000件以上）。',
     affiliateUrl: 'https://a.r10.to/hYNYKA',
@@ -2268,8 +2267,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: 'Kurasia Palette',
     price: 858,
     priceNote: 'このショップは商品合計3,000円（税込）以上から注文できます',
-    shipping: '送料は商品ページでご確認ください',
-    genre: '健康・リラクゼーション',
+    shipping: '送料無料',    genre: '健康・リラクゼーション',
     description:
       'あずきの天然蒸気で目もとを温める日本製の温熱ピロー。電子レンジで温めて使い、繰り返し約250回使えます。温め過ぎ防止のサイン付きです。',
     affiliateUrl: 'https://a.r10.to/hFqurD',
@@ -2854,8 +2852,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ピップ エレキバン MAX200 24粒入 EL2024',
     shopName: 'バレイビレッジ',
     price: 1690,
-    shipping: '送料別途（¥770・税込3,980円以上で送料無料）',
-    genre: '健康・リラクゼーション',
+    shipping: '送料¥770（3,980円以上で送料無料）',    genre: '健康・リラクゼーション',
     description:
       '磁束密度200ミリテスラの貼るタイプの磁気治療器（管理医療機器、24粒入）。肌色で目立ちにくく、2〜5日貼り続けられます。',
     affiliateUrl: 'https://a.r10.to/hkGQKN',
@@ -3363,8 +3360,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: '楽天市場店',
     price: 3740,
     priceNote: 'リンク先ショップの価格',
-    shipping: '送料は商品ページでご確認ください',
-    genre: '健康・リラクゼーション',
+    shipping: '送料¥660（3,979円以上で送料無料）',    genre: '健康・リラクゼーション',
     description:
       '4つの球に背中や肩を当て、自分の体重で押す指圧代用器。電源も電池もいらない日本のロングセラー健康器具です。',
     affiliateUrl: 'https://a.r10.to/hPqF6O',
@@ -3517,8 +3513,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'クナイプ バスソルト ユーカリの香り 850g',
     shopName: '楽天24',
     price: 2860,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '健康・リラクゼーション',
+    shipping: '送料無料',    genre: '健康・リラクゼーション',
     description:
       '天然岩塩にユーカリの天然精油を配合したバスソルト（850g）です。',
     affiliateUrl: 'https://a.r10.to/hYhQji',
