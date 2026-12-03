@@ -3056,8 +3056,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: 'アンカー・ダイレクト楽天市場店',
     price: 2790,
     priceNote: 'ホワイトの価格（他色は¥1,890〜）',
-    shipping: '送料は商品ページでご確認ください',
-    genre: '家電',
+    shipping: '送料無料',    genre: '家電',
     description:
       'USB-C×1ポート・USB PD／PPS対応の30W充電器。折りたたみ式プラグで重さは約40gです。',
     affiliateUrl: 'https://a.r10.to/h5GTou',
@@ -3423,8 +3422,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'zojirushi',
     name: '象印 スチーム式加湿器 EE-RU50-WA ホワイト',
     shopName: 'MTTストア 楽天市場店',
-    price: 18980,
-    shipping: '送料無料（沖縄・離島除く）',
+    price: 17300,    shipping: '送料無料（沖縄・離島除く）',
     genre: '家電',
     description:
       'お湯を沸かして蒸気を出すスチーム式加湿器（タンク3.0L）。フィルター交換が不要で、お手入れはクエン酸洗浄です。',
