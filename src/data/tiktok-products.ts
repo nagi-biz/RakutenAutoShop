@@ -2040,8 +2040,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ほぼ日手帳2027 手帳本体（リフィル）オリジナル 英語版 A6',
     shopName: 'ほぼ日公式楽天市場店',
     price: 2860,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '文房具',
+    shipping: '送料¥300（3,980円以上で送料無料）',    genre: '文房具',
     description:
       '1日1ページのデイリープランナー英語版（A6サイズ、464ページ、トモエリバー使用）。糸かがり製本で180度開き、毎日の「日々の言葉」を英語で掲載しています。カバーは別売りです。',
     affiliateUrl: 'https://a.r10.to/hPE5Cl',
@@ -3045,8 +3044,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ゼブラ サラサクリップ 0.5 10色セット JJ15-10C-N',
     shopName: '楽天ビック',
     price: 879,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '文房具',
+    shipping: '送料¥550（3,980円以上で送料無料）',    genre: '文房具',
     description:
       '0.5mmのジェルボールペン10色セット。さらさら書けてすぐ乾きます。',
     affiliateUrl: 'https://a.r10.to/hP2wpD',
@@ -3287,8 +3285,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '三菱鉛筆 uni クルトガ スタンダードモデル 0.5mm ブラック M5-450 1P',
     shopName: 'ぺんしる楽天市場店',
     price: 495,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '文房具',
+    shipping: '送料無料',    genre: '文房具',
     description:
       '書くたびに芯が少しずつ回転し、先がとがったまま書き続けられるシャープペンシル（0.5mm・ブラック）。クルトガエンジン搭載です。',
     affiliateUrl: 'https://a.r10.to/hPBIbw',
@@ -3568,10 +3565,8 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'jibun-techo',
     name: 'コクヨ ジブン手帳 2027 ファーストキット ホワイト ニ-JF1W-27',
     shopName: '楽天市場店',
-    price: 5170,
-    priceNote: 'ページ表示は¥5,170〜',
-    shipping: '送料は商品ページでご確認ください',
-    genre: '文房具',
+    price: 5500,    priceNote: 'ページ表示は¥5,170〜',
+    shipping: '送料無料（税込3,000円以上で送料無料）',    genre: '文房具',
     description:
       'DIARY・LIFE・IDEAの3冊で1年を記録する手帳のスターターセット（2027年版・ホワイト）です。',
     affiliateUrl: 'https://a.r10.to/hP1GWl',
