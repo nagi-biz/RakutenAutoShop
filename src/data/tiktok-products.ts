@@ -1723,8 +1723,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     slug: 'katelipmonster',
     name: 'KATE リップモンスター 3g 05 ダークフィグ',
     shopName: 'シャン コスメディア楽天市場店',
-    price: 1540,
-    shipping: '送料無料',
+    price: 1386,    shipping: '送料無料',
     genre: 'メイク・コスメ',
     description:
       '日本製の人気リップスティック（3g）。カラーは05 ダークフィグ。レビュー4.78（798件）。',
@@ -2912,8 +2911,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'セザンヌ 皮脂テカリ防止下地 ライトブルー 30mL',
     shopName: '楽天24',
     price: 660,
-    shipping: '送料別途',
-    genre: 'メイク・コスメ',
+    shipping: '送料別途（¥770）',    genre: 'メイク・コスメ',
     description:
       'シリーズ累計出荷1,900万個超（2025年2月時点）の化粧下地。皮脂を吸収して毛穴をぼかし、SPF28 PA++、ノンケミカル処方でウォータープルーフです。',
     affiliateUrl: 'https://a.r10.to/hFXiE9',
@@ -3479,8 +3477,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'ディオール アディクト リップ グロウ 001 ピンク 3.2g',
     shopName: '楽天市場店',
     price: 5680,
-    shipping: '送料は商品ページでご確認ください',
-    genre: 'メイク・コスメ',
+    shipping: '送料無料',    genre: 'メイク・コスメ',
     description:
       '唇の水分量に反応してほんのり色づくリップバーム（001 ピンク・3.2g）です。',
     affiliateUrl: 'https://a.r10.to/hgCzxY',
