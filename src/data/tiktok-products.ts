@@ -2749,8 +2749,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '若狭塗 一双 ギフト箸「ゆらぎ」ペア',
     shopName: '漆器の産地職人のお店 紀州ヤマガ',
     price: 2700,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '食器・テーブルウェア',
+    shipping: '送料無料（メール便）',    genre: '食器・テーブルウェア',
     description:
       '福井県小浜市の若狭塗の夫婦箸（緑と赤のペア、木製ギフトボックス入り）。手塗りの漆箸です。',
     affiliateUrl: 'https://a.r10.to/hPPVH9',
@@ -3237,8 +3236,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '砥部焼 東吉窯 マグカップ グレー toukichi-102',
     shopName: '砥部焼と愛媛の雑貨のお店ワパル',
     price: 2310,
-    shipping: '送料は商品ページでご確認ください',
-    genre: '食器・テーブルウェア',
+    shipping: '送料¥800（3,980円以上で送料無料）',    genre: '食器・テーブルウェア',
     description:
       '愛媛県砥部町の東吉窯が一点ずつ手作りする砥部焼のマグカップ（グレー）。容量約230mlで、電子レンジと食洗機が使えます。',
     affiliateUrl: 'https://a.r10.to/hPZERv',
