@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TIKTOK_PRODUCTS} from '../../data/tiktok-products';
+import { HAIRCARE_RANKING} from '../../data/haircare-ranking';
+import { formatYen} from '../../lib/genres';
+
+const base = import.meta.env.BASE_URL;
+
+// スコア算出（ページ内にも明記する）
+const thickOf = (n: number) => Math.min(5, Math.round(Math.log10(n) * 1.5 * 10) / 10);
+const priceScoreOf = (p: number) =>
+p <= 1000? 5: p <= 2000? 4.5: p <= 2500? 4: p <= 3000? 3.5: p <= 3500? 3: 2.5;
+const shipScoreOf = (s: string) =>
+/以上で(送料)?無料/.test(s)? 3: s.includes('送料無料')? 5: 2.5;
+
+const items = HAIRCARE_RANKING.map((e) => {
+const p = TIKTOK_PRODUCTS.find((t) => t.slug === e.slug)!;
+const thick = thickOf(e.reviews);
+const priceScore = priceScoreOf(p.price);
+const shipScore = shipScoreOf(p.shipping);
+const raw = (e.star + thick + priceScore + shipScore) / 4;
+return { e, p, thick, priceScore, shipScore, raw, total: Math.round(raw * 10) / 10};
+}).sort((a, b) => b.raw - a.raw);
+
+const bar = (v: number) => `${(v / 5) * 100}%`;
+---
+
+<BaseLayout
+title="ヘアケアおすすめランキング【2026年12月版】｜楽天お買い物ラボ"
+description="当サイトで紹介したヘアケア用品の中から、楽天のレビュー実績と価格・送料をもとに編集部が選定したおすすめランキング。スコアの算出方法も公開しています。"
+>
+<a class="tp-back" href={`${base}/`}>← トップへ</a>
+<h1>ヘアケアおすすめランキング【2026年12月版】</h1>
+<p>
+当サイトで紹介したヘアケア用品の中から、楽天の商品レビュー（評価・件数）と価格・送料をもとに、編集部が8点を選定しました。使っていない商品の「使い心地」は書きません。スコアの算出方法も含め、根拠をすべて公開します。レビュー自体が表示されない商品は、数値の根拠がないため選定から外しています。
+</p>
+
+<h2 class="section-heading">ヘアケア用品を選ぶポイント</h2>
+<ol class="srk-guide">
+<li>
+<b>タイプで分けて考える</b>：シャンプー、洗い流すマスク、洗い流さないオイルやトリートメント、ブラシは用途が違います。このランキングはまとめて比較していますが、まずは自分が必要なタイプを決めてください。
+</li>
+<li>
+<b>レビューの「件数」と「評価」をセットで見る</b>：★が高くても件数が少ないとブレます。件数が多い商品ほど評価が安定します。
+</li>
+<li>
+<b>送料込みの総額で比べる</b>：ヘアケア用品は送料無料と送料別途が混ざっています。本体価格の安さが総額で逆転することもあるため、このランキングは送料も評価に入れています。
+</li>
+</ol>
+<p class="srk-disc">
+※本ページのリンクには広告（楽天アフィリエイト）が含まれています。スコアは楽天の商品レビュー（評価・件数）、価格帯、送料から算出した編集部の指標で、筆者個人の使い心地の感想ではありません。内訳：レビュー評価＝★そのもの／レビューの厚み＝件数の多さ（最大5.0）／価格の手頃さ＝価格帯／送料＝無料5.0・条件つき無料3.0・有料2.5。総合は4項目の平均です。価格・レビュー・送料は2026年12月3日時点のものです（送料は東京都宛ての表示で確認）。
+</p>
+
+<h2 class="section-heading">比較表</h2>
+<div class="srk-tablewrap">
+<table class="srk-cmp">
+<tr>
+<th>順位</th><th>商品</th><th>価格</th><th>送料</th><th>レビュー</th><th>総合</th>
+</tr>
+{
+items.map((it, i) => (
+<tr>
+<td>{i + 1}</td>
+<td class="srk-nm">{it.p.name}</td>
+<td>{formatYen(it.p.price)}</td>
+<td>{it.p.shipping}</td>
+<td>
+★{it.e.star}（{it.e.reviews.toLocaleString()}件）
+{it.e.reviewNote && <span class="srk-note">※{it.e.reviewNote}</span>}
+</td>
+<td>
+<b>{it.total}</b>
+</td>
+</tr>
+))
+}
+</table>
+</div>
+
+{
+items.map((it, i) => (
+<article class="srk-rank">
+<div class="srk-head">
+<div class={i === 0? 'srk-no gold': 'srk-no'}>{i + 1}</div>
+<img src={`${base}/products/${it.p.slug}.jpg`} alt="" loading="lazy" />
+<div>
+<h3>{it.p.name}</h3>
+<p class="srk-price">
+{formatYen(it.p.price)}
+<span>{it.p.shipping}</span>
+</p>
+<p class="srk-blurb">{it.e.blurb}</p>
+</div>
+</div>
+<div class="srk-scores">
+<div class="srk-score">
+<span class="srk-lb">レビュー評価</span>
+<span class="srk-bar"><i style={`width:${bar(it.e.star)}`} /></span>
+<span class="srk-vl">{it.e.star}</span>
+</div>
+<div class="srk-score">
+<span class="srk-lb">レビューの厚み</span>
+<span class="srk-bar"><i style={`width:${bar(it.thick)}`} /></span>
+<span class="srk-vl">{it.thick}</span>
+</div>
+<div class="srk-score">
+<span class="srk-lb">価格の手頃さ</span>
+<span class="srk-bar"><i style={`width:${bar(it.priceScore)}`} /></span>
+<span class="srk-vl">{it.priceScore}</span>
+</div>
+<div class="srk-score">
+<span class="srk-lb">送料</span>
+<span class="srk-bar"><i style={`width:${bar(it.shipScore)}`} /></span>
+<span class="srk-vl">{it.shipScore}</span>
+</div>
+</div>
+<p class="srk-total">
+総合スコア {it.total} ／ レビュー ★{it.e.star}（{it.e.reviews.toLocaleString()}件）
+{it.e.reviewNote && `※${it.e.reviewNote}`}
+</p>
+<div class="srk-alice">
+<div class="srk-avatar">🛍️</div>
+<p class="srk-bubble"><b>ALICE：</b>{it.e.comment}</p>
+</div>
+<p class="srk-for">👉 こんな人におすすめ：{it.e.forWho}</p>
+<p class="srk-btns">
+<a class="srk-btn" href={it.p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">
+楽天で見る →
+</a>
+<a class="srk-btn ghost" href={`${base}/products/${it.p.slug}/`}>
+商品ページで詳しく
+</a>
+</p>
+</article>
+))
+}
+
+<style is:global>
+.srk-guide { margin-left: 1.2em;}
+.srk-guide li { margin: 0.4em 0;}
+.srk-disc { font-size: 0.82em; color: #8a7f72; margin-top: 0.6em;}
+.srk-tablewrap { overflow-x: auto;}
+.srk-cmp { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.88em;}
+.srk-cmp th,.srk-cmp td { padding: 0.55em 0.5em; border-bottom: 1px solid #ffe9dc; text-align: center;}
+.srk-cmp th { background: #fff0e8;}
+.srk-cmp td.srk-nm { text-align: left; font-weight: 700;}
+.srk-note { display: block; font-size: 0.85em; color: #8a7f72;}
+.srk-rank { background: #fff; border-radius: 16px; padding: 18px; margin-top: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);}
+.srk-head { display: flex; gap: 16px; align-items: flex-start;}
+.srk-no { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: #ff5a36; color: #fff; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center;}
+.srk-no.gold { background: #d4af37;}
+.srk-head img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px;}
+.srk-head h3 { font-size: 1.05em; line-height: 1.5; margin: 0;}
+.srk-price { color: #ff5a36; font-weight: 900; font-size: 1.15em;}
+.srk-price span { font-size: 0.7em; color: #8a7f72; font-weight: 600;}
+.srk-blurb { font-size: 0.92em;}
+.srk-scores { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 18px;}
+.srk-score { font-size: 0.85em; display: flex; align-items: center; gap: 8px;}
+.srk-lb { flex: 0 0 92px; color: #6b6156;}
+.srk-bar { flex: 1; height: 8px; background: #ffe9dc; border-radius: 99px; overflow: hidden;}
+.srk-bar i { display: block; height: 100%; background: #ff5a36;}
+.srk-vl { font-weight: 800; width: 30px; text-align: right;}
+.srk-total { margin-top: 10px; font-weight: 900; color: #ff5a36;}
+.srk-alice { display: flex; gap: 10px; margin-top: 12px; align-items: flex-start;}
+.srk-avatar { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: #ffe3d6; display: flex; align-items: center; justify-content: center; font-size: 20px;}
+.srk-bubble { background: #fff7f2; border: 1.5px solid #ffd9c9; border-radius: 12px; padding: 8px 12px; font-size: 0.9em; margin: 0;}
+.srk-for { margin-top: 10px; font-size: 0.9em; background: #fdf6e0; border-radius: 8px; padding: 8px 12px;}
+.srk-btns { margin-top: 12px;}
+.srk-btn { display: inline-block; background: #ff5a36; color: #fff; font-weight: 800; border-radius: 999px; padding: 8px 20px; text-decoration: none; font-size: 0.92em;}
+.srk-btn.ghost { background: #fff; color: #ff5a36; border: 2px solid #ff5a36; margin-left: 8px;}
+@media (max-width: 640px) {
+.srk-head { flex-direction: column;}
+.srk-head img { width: 100%; height: auto;}
+}
+</style>
+</BaseLayout>
