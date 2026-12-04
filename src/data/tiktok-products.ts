@@ -2119,7 +2119,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '無印良品 再生ポリプロピレン入り 小物収納ケース ワイド 大（ホワイトグレー）',
     shopName: '無印良品 公式',
     price: 1690,
-    shipping: '送料別途',
+    shipping: '送料¥500（3,980円以上で送料無料）',
     genre: 'インテリア・収納',
     description:
       '日本製の引き出し式小物収納ケース（約幅37×奥行26×高さ17.5cm）。再生ポリプロピレンを使ったホワイトグレーで、同シリーズは向きを入れ替えても積み重ねられます。レビュー4.48（21件）。',
@@ -2278,7 +2278,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: 'OXO ポップコンテナ ビッグスクエア マットブラック ショート 2.6L',
     shopName: 'OXO公式楽天市場店',
     price: 2750,
-    shipping: '送料無料',
+    shipping: '送料別途（2,970円以上で送料無料）',
     genre: 'インテリア・収納',
     description:
       'フタのボタンを押すだけで開閉できる保存容器（約2.6L）。スタッキングができ、フタ裏にアクセサリーも収納できます。レビュー4.88（17件）。',
@@ -2407,7 +2407,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     name: '信楽焼 518-07 白化粧面取花入',
     shopName: 'KCMオンラインショップ',
     price: 2772,
-    shipping: '送料は商品ページでご確認ください',
+    shipping: '送料¥550',
     genre: 'インテリア・収納',
     description:
       '滋賀県甲賀市信楽町の信楽焼の花入（W65×H175mm、陶土、日本製）。手作りのため色・形・大きさが一点ごとに多少異なります。',
