@@ -3173,7 +3173,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: 'キャットランド',
     price: 8701,
     priceNote: 'クーポン利用価格（11/26 10:00まで）。通常価格は¥8,701',
-    shipping: '送料は商品ページでご確認ください',
+    shipping: '送料別途（無料ライン対象外）',
     genre: 'ペット用品',
     description:
       '高さ約157.5cm・5段ステップ・ハンモック・麻縄巻きのつめとぎポール4本付きのキャットタワー。下部には猫砂が入る収納ボックスがあります。レビュー402件・評価4.35。',
@@ -3398,7 +3398,7 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     shopName: '猫壱楽天市場店',
     price: 2480,
     priceNote: 'ページ表示は¥2,480〜',
-    shipping: '送料は商品ページでご確認ください',
+    shipping: '送料無料',
     genre: 'ペット用品',
     description:
       '関の刃物技術で刃を30%薄くした日本製の猫用爪切り。爪の血管が見やすく、切りすぎを防ぎやすい設計です。',
