@@ -8,6 +8,77 @@ import {
   type GenreKey,
 } from '../lib/genres';
 import type { Lang } from '../i18n/ui';
+import { TIKTOK_PRODUCTS } from '../data/tiktok-products';
+
+// ジャンルページのハブ化（再構成フェーズ2）：選び方ガイド＋ランキング導線＋TikTok紹介商品＋関連特集。
+const HUB: Record<
+  string,
+  { guide: string; rankings: { href: string; label: string }[]; fineGenres: string[]; features: { href: string; label: string }[] }
+> = {
+  food: {
+    guide:
+      '食品・スイーツは「誰に・いつ渡すか（食べるか）」で選び方が変わります。賞味期限と保存方法、送料込みの実質価格を先に確認してください。当サイトのランキングは楽天のレビュー実績をもとに算出しています。',
+    rankings: [{ href: 'ranking/sweets/', label: 'スイーツおすすめランキング' }],
+    fineGenres: ['食品'],
+    features: [
+      { href: 'features/winter-nabe/', label: '冬の鍋特集' },
+      { href: 'features/christmas-gifts/', label: 'クリスマスギフト特集' },
+    ],
+  },
+  beauty: {
+    guide:
+      '美容・コスメは肌質や髪質で合う合わないが分かれます。まずカテゴリ（スキンケア／ヘアケア／ボディケア／メイク）を決め、容量と価格、レビューの件数と評価をセットで見てください。',
+    rankings: [
+      { href: 'ranking/skincare/', label: 'スキンケアおすすめランキング' },
+      { href: 'ranking/haircare/', label: 'ヘアケアおすすめランキング' },
+      { href: 'ranking/bodycare/', label: 'ボディケアおすすめランキング' },
+      { href: 'ranking/makeup/', label: 'メイク・コスメおすすめランキング' },
+    ],
+    fineGenres: ['スキンケア', 'ヘアケア', 'ボディケア', 'メイク'],
+    features: [{ href: 'features/christmas-gifts/', label: 'クリスマスギフト特集' }],
+  },
+  daily: {
+    guide:
+      '日用品は毎日使うものほど、価格だけでなく「続けやすさ」が効きます。詰め替えの有無やまとめ買いの単価、レビューの厚み（件数）を基準に選んでください。',
+    rankings: [
+      { href: 'ranking/daily/', label: '日用品おすすめランキング' },
+      { href: 'ranking/stationery/', label: '文房具おすすめランキング' },
+      { href: 'ranking/health/', label: '健康・リラクゼーションおすすめランキング' },
+    ],
+    fineGenres: ['日用品', '文房具', '健康'],
+    features: [],
+  },
+  home: {
+    guide:
+      'インテリア・家電・キッチン用品は、置く場所とサイズの確認が先です。あわせて送料（無料か、条件つきか）で実質価格が変わるため、価格と送料はセットで見てください。',
+    rankings: [
+      { href: 'ranking/kitchen/', label: 'キッチン用品おすすめランキング' },
+      { href: 'ranking/tableware/', label: '食器・テーブルウェアおすすめランキング' },
+      { href: 'ranking/interior/', label: 'インテリア・収納おすすめランキング' },
+      { href: 'ranking/appliances/', label: '家電おすすめランキング' },
+    ],
+    fineGenres: ['キッチン', '食器', 'インテリア', '家電'],
+    features: [{ href: 'features/winter-nabe/', label: '冬の鍋特集' }],
+  },
+  hobby: {
+    guide:
+      'スポーツ用品は種目とレベル、ペット用品は対象の子に合うサイズ・仕様の確認が欠かせません。レビュー件数が多い商品ほど評価が安定します。',
+    rankings: [
+      { href: 'ranking/sports/', label: 'スポーツ用品おすすめランキング' },
+      { href: 'ranking/pet/', label: '猫用品おすすめランキング' },
+      { href: 'ranking/seasonal/', label: '季節用品おすすめランキング' },
+    ],
+    fineGenres: ['スポーツ', 'ペット用品', '季節用品'],
+    features: [{ href: 'features/christmas-gifts/', label: 'クリスマスギフト特集' }],
+  },
+  fashion: {
+    guide:
+      'ファッションはサイズ・カラーで価格が変わる商品が多いジャンルです。紹介した仕様の価格かどうか、レビューがバリエーション共通の集計かどうかを注記で確認してください。',
+    rankings: [{ href: 'ranking/fashion/', label: 'ファッションおすすめランキング' }],
+    fineGenres: ['ファッション'],
+    features: [{ href: 'features/christmas-gifts/', label: 'クリスマスギフト特集' }],
+  },
+};
 
 interface Props {
   lang: Lang;
@@ -19,6 +90,11 @@ if (!meta) throw new Error(`Unknown genre: ${category}`);
 
 const articles = await getCollection('articles');
 const products = collectProductsByGenre(articles).get(category) ?? [];
+
+const hub = lang === 'ja' ? HUB[category] : undefined;
+const tkProducts = hub
+  ? TIKTOK_PRODUCTS.filter((t) => hub.fineGenres.some((g) => t.genre.startsWith(g)))
+  : [];
 
 const base = import.meta.env.BASE_URL;
 const name = lang === 'en' ? meta.en : meta.ja;
@@ -45,6 +121,26 @@ const buyLabel = lang === 'en' ? 'View on Rakuten' : '楽天で見る';
   <p class="genre-count">{countLabel}</p>
   <p>{intro}</p>
   {
+    hub && (
+      <>
+        <section class="hub-guide">
+          <h2>選び方のポイント</h2>
+          <p>{hub.guide}</p>
+        </section>
+        <section class="hub-rank">
+          <h2>おすすめランキングで比べる</h2>
+          <ul>
+            {hub.rankings.map((r) => (
+              <li>
+                <a href={`${base}/${r.href}`}>🏆 {r.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </>
+    )
+  }
+  {
     products.length > 0 ? (
       <ul class="product-grid">
         {products.map((product) => (
@@ -70,9 +166,81 @@ const buyLabel = lang === 'en' ? 'View on Rakuten' : '楽天で見る';
       <p>{lang === 'en' ? 'No items yet.' : 'まだ商品がありません。'}</p>
     )
   }
+  {
+    hub && tkProducts.length > 0 && (
+      <section class="hub-tk">
+        <h2>TikTokで紹介した商品（{tkProducts.length}点）</h2>
+        <ul class="product-grid">
+          {tkProducts.map((t) => (
+            <li class="genre-product-card">
+              <img src={`${base}/products/${t.slug}.jpg`} alt="" loading="lazy" />
+              <div class="genre-product-body">
+                <p class="genre-product-name">{t.name}</p>
+                <p class="genre-product-price">{formatYen(t.price, lang)}</p>
+                <p class="genre-product-shop">{t.shopName}</p>
+                <a class="btn-buy" href={`${base}/products/${t.slug}/`}>
+                  商品ページで詳しく
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    hub && hub.features.length > 0 && (
+      <section class="hub-rank">
+        <h2>関連する特集</h2>
+        <ul>
+          {hub.features.map((f) => (
+            <li>
+              <a href={`${base}/${f.href}`}>🎄 {f.label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
   <p class="genre-back">
     <a href={lang === 'en' ? `${base}/en/` : `${base}`}>
       {lang === 'en' ? '← Back to top' : '← トップへ戻る'}
     </a>
   </p>
 </BaseLayout>
+
+<style is:global>
+  .hub-guide {
+    background: #fff0e8;
+    border: 1px solid #ffd9c9;
+    border-radius: 12px;
+    padding: 0.9em 1.1em;
+    margin: 1.2em 0;
+  }
+  .hub-guide h2, .hub-rank h2, .hub-tk h2 {
+    font-size: 1.15em;
+    margin: 0.2em 0 0.5em;
+  }
+  .hub-rank {
+    margin: 1.2em 0;
+  }
+  .hub-rank ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+  .hub-rank li a {
+    display: inline-block;
+    background: #ff5a36;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.45em 0.9em;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .hub-tk {
+    margin: 1.6em 0;
+  }
+</style>
