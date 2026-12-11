@@ -4843,6 +4843,78 @@ export const TIKTOK_PRODUCTS: TiktokProduct[] = [
     featuredDate: '2026-12-10',
   },
 
+  // ---- 2026-12-06 海外向け @aliceworld.japan（承認2026-12-11・なめらか本舗は売り切れで対象外） ----
+  {
+    slug: 'juchheim-baum',
+    name: 'ユーハイム ユーハイムバウム 5個入（プレーン）',
+    shopName: 'ユーハイム公式ショップ',
+    price: 2500,
+    shipping: '送料無料',
+    genre: '食品・飲料・スイーツ',
+    description:
+      '神戸の洋菓子店ユーハイムのバウムクーヘン「ユーハイムバウム」プレーン5個入。1919年にドイツ人菓子職人カール・ユーハイムが日本で初めてバウムクーヘンを製造販売しました。公式商品ページのレビューは208件・★4.86。',
+    affiliateUrl: 'https://a.r10.to/hRlc4N',
+    itemUrl: 'https://item.rakuten.co.jp/juchheim/00010/',
+    account: '@aliceworld.japan',
+    featuredDate: '2026-12-06',
+  },
+  {
+    slug: 'marna-seal-sponge',
+    name: 'マーナ あざらしスポンジ K700（グレー）',
+    shopName: 'Kitchen room キッチンルーム',
+    price: 352,
+    shipping: '送料¥550',
+    genre: '日用品・生活雑貨',
+    description:
+      'マーナのキッチンスポンジ「あざらしスポンジ K700」（グレー・日本製）。マーナの定番スポンジと同じ3層構造で、泡立ちと水切れを両立したあざらし型のスポンジです。',
+    affiliateUrl: 'https://a.r10.to/hg10rh',
+    itemUrl: 'https://item.rakuten.co.jp/shopmarna/k700/',
+    account: '@aliceworld.japan',
+    featuredDate: '2026-12-06',
+  },
+  // ---- 2026-12-06 日本向け @alice.world26 ----
+  {
+    slug: 'avenne-water',
+    name: 'アベンヌ ウオーター 300g',
+    shopName: 'Avene公式ショップ',
+    price: 2420,
+    shipping: '送料無料',
+    genre: 'スキンケア',
+    description:
+      '南フランスのアベンヌ温泉水100%のミスト化粧水「アベンヌ ウオーター」300g（国内正規品）。Amazon.comでは★4.7・17,231件のレビューを集めています。',
+    affiliateUrl: 'https://a.r10.to/hYlllY',
+    itemUrl: 'https://item.rakuten.co.jp/avene-officialshop/a0001/',
+    account: '@alice.world26',
+    featuredDate: '2026-12-06',
+  },
+  {
+    slug: 'dejavu-fiberwig',
+    name: 'デジャヴュ ファイバーウィッグ ウルトラロングE 1 ブラック',
+    shopName: '楽天24',
+    price: 1650,
+    shipping: '送料¥770',
+    genre: 'メイク・コスメ',
+    description:
+      'デジャヴュの「塗るつけまつげ」ファイバーウィッグ ウルトラロングE（1 ブラック）。海外の日本マスカラランキングで人気No.1に選ばれたフィルムタイプで、お湯で落とせます。',
+    affiliateUrl: 'https://a.r10.to/hgNg6b',
+    itemUrl: 'https://item.rakuten.co.jp/pupuhima/bea-17404-4903335102585/',
+    account: '@alice.world26',
+    featuredDate: '2026-12-06',
+  },
+  {
+    slug: 'molten-v5m5000',
+    name: 'モルテン フリスタテック バレーボール 5号 V5M5000（白×赤×緑）',
+    shopName: '楽天24',
+    price: 9900,
+    shipping: '送料無料',
+    genre: 'スポーツ・アウトドア',
+    description:
+      'モルテンのバレーボール「フリスタテック V5M5000」5号球（白×赤×緑）。天皇杯・皇后杯 全日本選手権大会とVリーグの公式試合球で、国際公認球・日本バレーボール協会検定球。2009年グッドデザイン賞受賞。',
+    affiliateUrl: 'https://a.r10.to/hgTlR8',
+    itemUrl: 'https://item.rakuten.co.jp/rakuten24/4905741796020/',
+    account: '@alice.world26',
+    featuredDate: '2026-12-06',
+  },
 ];
 
 export const tiktokProductBySlug = (slug: string) =>
